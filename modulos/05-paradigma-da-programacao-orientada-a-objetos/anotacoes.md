@@ -127,3 +127,38 @@ public class Carro {
 ```
 
 Desta forma, garantimos que a variável de referência não será `null` assim que o objeto principal for instanciado, facilitando a atribuição de suas propriedades de forma segura.
+
+---
+
+## Aula 05.13 - Caindo a ficha: variáveis referenciam objetos
+
+Uma variável cujo tipo é uma classe **não armazena o objeto em si**, mas sim uma **referência** (o endereço de memória na Heap) para onde o objeto realmente existe.
+
+### Principais conceitos:
+- **Variáveis são como ponteiros/controles remotos:** A variável apenas aponta para o objeto na memória.
+- **Múltiplas variáveis para o mesmo objeto:** Duas ou mais variáveis com nomes distintos podem apontar para a **mesma instância** de objeto.
+- **Efeito compartilhado de alterações:** Quando modificamos as propriedades de um objeto através de uma referência, essa alteração é visível por qualquer outra variável que referencie esse mesmo objeto, pois o objeto modificado é um só.
+
+```java
+Pessoa pessoa1 = new Pessoa();
+pessoa1.nome = "João";
+
+Carro meuCarro = new Carro();
+Carro seuCarro = new Carro();
+
+// Ambas as propriedades apontam para o mesmo objeto na memória (referenciado por pessoa1)
+meuCarro.proprietario = pessoa1;
+seuCarro.proprietario = pessoa1;
+
+// Modificando através de uma referência
+meuCarro.proprietario.nome = "Sebastião";
+
+// O valor alterado é refletido em todas as variáveis que apontam para o mesmo objeto:
+System.out.println(meuCarro.proprietario.nome); // Imprime: Sebastião
+System.out.println(seuCarro.proprietario.nome); // Imprime: Sebastião
+System.out.println(pessoa1.nome);              // Imprime: Sebastião
+```
+
+> 💡 **Analogia:** Pense na variável como o número de um quarto de hotel ou um controle remoto. Ter duas variáveis referenciando o mesmo objeto é como ter dois controles remotos para a mesma televisão: mudar o canal por um controle altera o que o outro controle vê na tela.
+
+---
