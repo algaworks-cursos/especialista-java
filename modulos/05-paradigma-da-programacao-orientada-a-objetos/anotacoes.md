@@ -311,5 +311,74 @@ double valorRevendaMeuCarro = meuCarro.calcularValorRevenda();
 System.out.printf("Valor de revenda: %6.2f%n", valorRevendaMeuCarro);
 ```
 
+---
+
+## Aula 05.18 - Implementando métodos menores e evitando duplicação de código
+
+Nesta aula aprendemos a decompor métodos grandes em métodos menores, promovendo a reutilização de código e aplicando o princípio DRY (*Don't Repeat Yourself*).
+
+### Principais conceitos:
+- **Decomposição em métodos coesos:** Em vez de ter um método realizando múltiplos cálculos ou acumulando muitas responsabilidades, dividimos o problema em métodos menores, cada um com propósito único.
+- **Invocação interna de métodos:** Um método pode invocar diretamente outro método da **mesma classe** sem precisar de uma variável de referência externa (ex: `calcularValorRevenda()` invoca `calcularTempoDeUsoEmAnos()`).
+- **Eliminação de código duplicado (DRY):**
+  - Cálculos como `2026 - anoFabricacao` estavam espalhados em vários pontos.
+  - Ao centralizar em `calcularTempoDeUsoEmAnos()`, se a regra de cálculo do tempo mudar, alteramos em apenas um lugar.
+- **Composição de métodos:**
+  - Métodos podem reutilizar o resultado de outros para regras derivadas, por exemplo:
+    ```java
+    double calcularIpva() {
+        return calcularValorRevenda() * 0.04;
+    }
+    ```
+  - E métodos sem retorno (`void`) podem coordenar chamadas e saídas:
+    ```java
+    void imprimirResumoDepreciacao() {
+        double valorRevendaMeuCarro = calcularValorRevenda();
+        int tempoDeUsoMeuCarro = calcularTempoDeUsoEmAnos();
+
+        System.out.printf("Tempo de uso (anos): %d%n", tempoDeUsoMeuCarro);
+        System.out.printf("Valor de revenda: %6.2f%n", valorRevendaMeuCarro);
+    }
+    ```
+
+```java
+public class Carro {
+    String modelo;
+    int anoFabricacao;
+    double precoCompra;
+
+    void imprimirResumoDepreciacao() {
+        double valorRevendaMeuCarro = calcularValorRevenda();
+        int tempoDeUsoMeuCarro = calcularTempoDeUsoEmAnos();
+
+        System.out.printf("Tempo de uso (anos): %d%n", tempoDeUsoMeuCarro);
+        System.out.printf("Valor de revenda: %6.2f%n", valorRevendaMeuCarro);
+    }
+
+    double calcularIpva() {
+        return calcularValorRevenda() * 0.04;
+    }
+
+    int calcularTempoDeUsoEmAnos() {
+        return 2026 - anoFabricacao;
+    }
+
+    double calcularValorRevenda() {
+        int tempoDeUsoEmAnos = calcularTempoDeUsoEmAnos(); // Reuso interno
+        int vidaUtilEmAnos = 20;
+
+        double valorRevenda = (precoCompra / vidaUtilEmAnos)
+                * (vidaUtilEmAnos - tempoDeUsoEmAnos);
+
+        if (valorRevenda < 0) {
+            valorRevenda = 0;
+        }
+
+        return valorRevenda;
+    }
+}
+```
+
+
 
 
