@@ -27,17 +27,10 @@ public class Principal {
         seuCarro.precoCompra = 980000;
         seuCarro.proprietario = voce;
 
-        meuCarro.imprimirResumoDepreciacao();
-
         double valorRevendaMeuCarro = meuCarro.calcularValorRevenda();
-        int tempoDeUsoMeuCarro = meuCarro.calcularTempoDeUsoEmAnos();
 
-//        System.out.printf("Tempo de uso (anos): %d%n", 2026 - tempoDeUsoMeuCarro);
-//
-//        System.out.printf("Valor de revenda:  %6.2f%n",
-//                valorRevendaMeuCarro);
-
-//        seuCarro.calcularValorRevenda();
+        System.out.printf("Tempo de uso (anos): %d%n", 2022 - meuCarro.anoFabricacao);
+        System.out.printf("Valor de revenda: %6.2f%n", valorRevendaMeuCarro);
 
 //        System.out.println("Meu carro");
 //        System.out.println("---------");
