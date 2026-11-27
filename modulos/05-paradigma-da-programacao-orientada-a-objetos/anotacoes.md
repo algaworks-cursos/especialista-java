@@ -162,3 +162,91 @@ System.out.println(pessoa1.nome);              // Imprime: Sebastião
 > 💡 **Analogia:** Pense na variável como o número de um quarto de hotel ou um controle remoto. Ter duas variáveis referenciando o mesmo objeto é como ter dois controles remotos para a mesma televisão: mudar o canal por um controle altera o que o outro controle vê na tela.
 
 ---
+
+## Aula 05.14 - Criando e invocando um método
+
+Métodos definem os **comportamentos** (as ações) que os objetos de uma classe podem executar. Enquanto os atributos representam o *estado* (dados), os métodos representam o *comportamento*.
+
+### Declaração de um método:
+A estrutura básica de um método sem retorno e sem parâmetros:
+
+```java
+public class Carro {
+    String modelo;
+    int anoFabricacao;
+
+    void calcularValorRevenda() {
+        // Acesso direto aos atributos da própria instância que invocou o método
+        System.out.printf("Calcular valor de revenda de: %s %d%n",
+                modelo, anoFabricacao);
+    }
+}
+```
+
+- **Tipo de retorno (`void`):** Indica que o método executa uma ação mas não devolve nenhum resultado de volta a quem o chamou.
+- **Nome do método:** Por convenção Java, usa-se *camelCase* e inicia-se com um **verbo** indicando a ação (ex: `calcularValorRevenda`, `imprimirResumo`, `acelerar`).
+- **Parênteses `()`:** Delimitam a lista de parâmetros (neste primeiro momento, sem parâmetros).
+- **Corpo do método `{}`:** Bloco onde ficam as instruções executadas pelo método.
+
+### Invocação do método:
+Para chamar o método, usamos a variável de referência do objeto seguida do operador ponto (`.`) e parênteses:
+
+```java
+Carro meuCarro = new Carro();
+meuCarro.modelo = "HR-V";
+meuCarro.anoFabricacao = 2021;
+
+Carro seuCarro = new Carro();
+seuCarro.modelo = "X6";
+seuCarro.anoFabricacao = 2022;
+
+// Invocando o método em cada objeto:
+meuCarro.calcularValorRevenda(); // Imprime dados do meuCarro
+seuCarro.calcularValorRevenda(); // Imprime dados do seuCarro
+```
+
+> 💡 **Contexto da Execução:** Quando um método é executado, ele tem acesso direto aos atributos da **instância específica** que o invocou (`meuCarro` acessa os valores de `meuCarro`, e `seuCarro` acessa os valores de `seuCarro`).
+
+## Aula 05.14 - Criando e invocando um método
+
+Métodos definem os **comportamentos** (as ações) que os objetos de uma classe podem executar. Enquanto os atributos representam o *estado* (dados), os métodos representam o *comportamento*.
+
+### Declaração de um método:
+A estrutura básica de um método sem retorno e sem parâmetros:
+
+```java
+public class Carro {
+    String modelo;
+    int anoFabricacao;
+
+    void calcularValorRevenda() {
+        // Acesso direto aos atributos da própria instância que invocou o método
+        System.out.printf("Calcular valor de revenda de: %s %d%n",
+                modelo, anoFabricacao);
+    }
+}
+```
+
+- **Tipo de retorno (`void`):** Indica que o método executa uma ação mas não devolve nenhum resultado de volta a quem o chamou.
+- **Nome do método:** Por convenção Java, usa-se *camelCase* e inicia-se com um **verbo** indicando a ação (ex: `calcularValorRevenda`, `imprimirResumo`, `acelerar`).
+- **Parênteses `()`:** Delimitam a lista de parâmetros (neste primeiro momento, sem parâmetros).
+- **Corpo do método `{}`:** Bloco onde ficam as instruções executadas pelo método.
+
+### Invocação do método:
+Para chamar o método, usamos a variável de referência do objeto seguida do operador ponto (`.`) e parênteses:
+
+```java
+Carro meuCarro = new Carro();
+meuCarro.modelo = "HR-V";
+meuCarro.anoFabricacao = 2021;
+
+Carro seuCarro = new Carro();
+seuCarro.modelo = "X6";
+seuCarro.anoFabricacao = 2022;
+
+// Invocando o método em cada objeto:
+meuCarro.calcularValorRevenda(); // Imprime dados do meuCarro
+seuCarro.calcularValorRevenda(); // Imprime dados do seuCarro
+```
+
+> 💡 **Contexto da Execução:** Quando um método é executado, ele tem acesso direto aos atributos da **instância específica** que o invocou (`meuCarro` acessa os valores de `meuCarro`, e `seuCarro` acessa os valores de `seuCarro`).

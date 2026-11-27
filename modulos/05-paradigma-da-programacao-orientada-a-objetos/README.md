@@ -17,6 +17,7 @@
 | 05.11 | Valores padrão e inicialização de variáveis de instância |
 | 05.12 | Inicialização de objetos em variáveis de instância |
 | 05.13 | Caindo a ficha: variáveis referenciam objetos |
+| 05.14 | Criando e invocando um método |
 
 *(Mais aulas serão adicionadas conforme o progresso do curso)*
 
@@ -36,7 +37,8 @@
 │   ├── 05-10-diagrama-de-classes/
 │   ├── 05-11-valores-padrao-e-inicializacao-de-variaveis-de-instancia/
 │   ├── 05-12-inicializacao-de-objetos-em-variaveis-de-instancia/
-│   └── 05-13-caindo-a-ficha-variaveis-referenciam-objetos/
+│   ├── 05-13-caindo-a-ficha-variaveis-referenciam-objetos/
+│   └── 05-14-criando-e-invocando-um-metodo/
 └── desafios/
     └── 05-07-instanciando-objetos/
 ```
