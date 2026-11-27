@@ -260,4 +260,56 @@ Nesta aula foi explorado o uso prático do depurador (*debugger*) do IntelliJ ID
 
 > 💡 **Dica Prática:** A combinação de `Step Into` para entrar em métodos de classes criadas e `Reset Frame` para retestar a lógica sem reiniciar a execução economiza muito tempo durante a depuração de regras de negócio complexas.
 
+---
+
+## Aula 05.17 - Métodos com retorno
+
+Nesta aula, evoluímos a implementação de métodos substituindo o `void` por um **tipo de retorno** concreto, permitindo que o método devolva um resultado a quem o chamou.
+
+### Principais conceitos:
+- **Tipo de retorno no cabeçalho:** Em vez de `void`, declaramos o tipo exato do dado que o método devolverá (ex: `double`, `int`, `String` ou qualquer tipo de objeto).
+- **A instrução `return`:**
+  - Encerra imediatamente a execução do método e devolve o valor especificado para quem fez a chamada.
+  - O valor retornado deve ser compatível com o tipo definido na assinatura do método.
+- **Capturando e utilizando o retorno:**
+  - O chamador pode armazenar o resultado em uma variável (`double valor = meuCarro.calcularValorRevenda();`).
+  - Ou usar o retorno diretamente em impressões e outras expressões (`System.out.println(meuCarro.calcularValorRevenda());`).
+- **Separação de responsabilidades (Cálculo vs Exibição):**
+  - Métodos focados em regras de negócio não devem misturar cálculos com saída no console (`System.out.print`).
+  - Ao retornar o valor, o método ganha alta reutilização, permitindo que diferentes partes do sistema usem o cálculo para finalidades distintas (exibir na tela, salvar em banco, gerar relatórios).
+
+```java
+public class Carro {
+    String modelo;
+    int anoFabricacao;
+    double precoCompra;
+
+    // Retorna um double em vez de imprimir diretamente
+    double calcularValorRevenda() {
+        int tempoDeUsoEmAnos = 2026 - anoFabricacao;
+        int vidaUtilEmAnos = 20;
+
+        double valorRevenda = (precoCompra / vidaUtilEmAnos)
+                * (vidaUtilEmAnos - tempoDeUsoEmAnos);
+
+        if (valorRevenda < 0) {
+            valorRevenda = 0;
+        }
+
+        return valorRevenda; // Devolve o resultado
+    }
+}
+```
+
+```java
+// Invocando e capturando o retorno:
+Carro meuCarro = new Carro();
+meuCarro.anoFabricacao = 2021;
+meuCarro.precoCompra = 120000;
+
+double valorRevendaMeuCarro = meuCarro.calcularValorRevenda();
+System.out.printf("Valor de revenda: %6.2f%n", valorRevendaMeuCarro);
+```
+
+
 

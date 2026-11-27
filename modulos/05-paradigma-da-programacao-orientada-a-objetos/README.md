@@ -19,6 +19,8 @@
 | 05.13 | Caindo a ficha: variáveis referenciam objetos |
 | 05.14 | Criando e invocando um método |
 | 05.15 | Implementando a lógica do método |
+| 05.16 | Depurando métodos com o debugger do IntelliJ IDEA |
+| 05.17 | Métodos com retorno |
 
 *(Mais aulas serão adicionadas conforme o progresso do curso)*
 
@@ -40,7 +42,8 @@
 │   ├── 05-12-inicializacao-de-objetos-em-variaveis-de-instancia/
 │   ├── 05-13-caindo-a-ficha-variaveis-referenciam-objetos/
 │   ├── 05-14-criando-e-invocando-um-metodo/
-│   └── 05-15-implementando-a-logica-do-metodo/
+│   ├── 05-15-implementando-a-logica-do-metodo/
+│   └── 05-17-metodos-com-retorno/
 └── desafios/
     └── 05-07-instanciando-objetos/
 ```
