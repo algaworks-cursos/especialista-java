@@ -379,6 +379,52 @@ public class Carro {
 }
 ```
 
+---
+
+## Aula 05.19 - Saindo do método com a cláusula return
+
+Nesta aula aprendemos a utilizar a cláusula `return` para interromper o fluxo de execução de um método antecipadamente (*early return*), tanto em métodos com retorno quanto em métodos `void`.
+
+### Principais conceitos:
+- **`return` em métodos `void`:**
+  - Em métodos que não devolvem valor (`void`), a instrução `return;` é usada de forma isolada para encerrar a execução imediatamente.
+  - Muito útil como **cláusula de guarda** (*guard clause*), evitando que o restante do método seja executado caso pré-condições ou validações não sejam atendidas (ex: não imprimir depreciação se o preço de compra for menor ou igual a zero).
+- **`return` antecipado em métodos com retorno:**
+  - Encerra o método devolvendo um valor imediato assim que uma regra de negócio ou exceção for atendida (ex: se o tempo de uso for maior ou igual a 10 anos, o IPVA é isento e já retorna `0`).
+- **Eliminação de `else` desnecessários:**
+  - Ao usar o retorno antecipado, não é necessário envolver o restante do código em blocos `else`, deixando o código mais limpo, linear e legível.
+
+```java
+public class Carro {
+    double precoCompra;
+
+    // Em métodos void: sai sem devolver valor
+    void imprimirResumoDepreciacao() {
+        if (precoCompra <= 0) {
+            System.out.println("Carro com preço de compra zerado. " +
+                    "Não foi possível imprimir resumo de depreciação");
+            return; // Interrompe a execução aqui
+        }
+
+        // Executa apenas se o preço for válido
+        System.out.printf("Tempo de uso (anos): %d%n", calcularTempoDeUsoEmAnos());
+        System.out.printf("Valor de revenda: %6.2f%n", calcularValorRevenda());
+    }
+
+    // Em métodos com retorno: devolve o valor e encerra imediatamente
+    double calcularIpva() {
+        int tempoDeUsoEmAnos = calcularTempoDeUsoEmAnos();
+
+        if (tempoDeUsoEmAnos >= 10) {
+            return 0; // Isenção de IPVA: encerra e devolve 0
+        }
+
+        return calcularValorRevenda() * 0.04;
+    }
+}
+```
+
+
 
 
 
