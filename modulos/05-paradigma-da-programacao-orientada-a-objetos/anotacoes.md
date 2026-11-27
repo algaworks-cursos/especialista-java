@@ -207,46 +207,39 @@ seuCarro.calcularValorRevenda(); // Imprime dados do seuCarro
 
 > 💡 **Contexto da Execução:** Quando um método é executado, ele tem acesso direto aos atributos da **instância específica** que o invocou (`meuCarro` acessa os valores de `meuCarro`, e `seuCarro` acessa os valores de `seuCarro`).
 
-## Aula 05.14 - Criando e invocando um método
+---
 
-Métodos definem os **comportamentos** (as ações) que os objetos de uma classe podem executar. Enquanto os atributos representam o *estado* (dados), os métodos representam o *comportamento*.
+## Aula 05.15 - Implementando a lógica do método
 
-### Declaração de um método:
-A estrutura básica de um método sem retorno e sem parâmetros:
+Nesta aula, aprofundamos a implementação de regras de negócio reais dentro dos métodos da classe, combinando atributos da instância com variáveis locais e estruturas de controle.
+
+### Principais conceitos:
+- **Lógica e Regras de Negócio no Objeto:** A responsabilidade de calcular informações relativas ao objeto pertence à própria classe (ex: calcular a depreciação e valor de revenda de um `Carro`). Quem utiliza o objeto apenas invoca o método, sem precisar conhecer os detalhes do cálculo.
+- **Variáveis Locais vs Atributos de Instância:**
+  - **Atributos de instância** (`anoFabricacao`, `precoCompra`): guardam o estado do objeto e persistem enquanto o objeto existir na memória.
+  - **Variáveis locais** (`tempoDeUsoEmAnos`, `vidaUtilEmAnos`, `valorRevenda`): são declaradas dentro do método, existem apenas durante a execução daquele método e são descartadas ao final da execução.
+- **Estruturas de Controle dentro de métodos:** Uso de condicionais (`if`) para validações e ajustes de regras de negócio (ex: garantir que o valor de revenda não seja negativo após atingir a vida útil).
 
 ```java
 public class Carro {
     String modelo;
     int anoFabricacao;
+    double precoCompra;
 
     void calcularValorRevenda() {
-        // Acesso direto aos atributos da própria instância que invocou o método
-        System.out.printf("Calcular valor de revenda de: %s %d%n",
-                modelo, anoFabricacao);
+        int tempoDeUsoEmAnos = 2026 - anoFabricacao; // cálculo com atributo da instância
+        int vidaUtilEmAnos = 20;
+
+        double valorRevenda = (precoCompra / vidaUtilEmAnos)
+                * (vidaUtilEmAnos - tempoDeUsoEmAnos);
+
+        if (valorRevenda < 0) {
+            valorRevenda = 0;
+        }
+
+        System.out.printf("Tempo de uso (anos): %d%n", tempoDeUsoEmAnos);
+        System.out.printf("Valor de revenda:  %6.2f%n", valorRevenda);
     }
 }
 ```
 
-- **Tipo de retorno (`void`):** Indica que o método executa uma ação mas não devolve nenhum resultado de volta a quem o chamou.
-- **Nome do método:** Por convenção Java, usa-se *camelCase* e inicia-se com um **verbo** indicando a ação (ex: `calcularValorRevenda`, `imprimirResumo`, `acelerar`).
-- **Parênteses `()`:** Delimitam a lista de parâmetros (neste primeiro momento, sem parâmetros).
-- **Corpo do método `{}`:** Bloco onde ficam as instruções executadas pelo método.
-
-### Invocação do método:
-Para chamar o método, usamos a variável de referência do objeto seguida do operador ponto (`.`) e parênteses:
-
-```java
-Carro meuCarro = new Carro();
-meuCarro.modelo = "HR-V";
-meuCarro.anoFabricacao = 2021;
-
-Carro seuCarro = new Carro();
-seuCarro.modelo = "X6";
-seuCarro.anoFabricacao = 2022;
-
-// Invocando o método em cada objeto:
-meuCarro.calcularValorRevenda(); // Imprime dados do meuCarro
-seuCarro.calcularValorRevenda(); // Imprime dados do seuCarro
-```
-
-> 💡 **Contexto da Execução:** Quando um método é executado, ele tem acesso direto aos atributos da **instância específica** que o invocou (`meuCarro` acessa os valores de `meuCarro`, e `seuCarro` acessa os valores de `seuCarro`).
