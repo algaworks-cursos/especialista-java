@@ -243,3 +243,21 @@ public class Carro {
 }
 ```
 
+---
+
+## Aula 05.16 - Depurando métodos com o debugger do IntelliJ IDEA
+
+Nesta aula foi explorado o uso prático do depurador (*debugger*) do IntelliJ IDEA para inspecionar a execução interna dos métodos, entender o fluxo de chamada e controlar a pilha de execução.
+
+### Principais comandos de navegação:
+- **Step Over (`F8`):** Avança para a próxima linha no mesmo método. Se a linha atual tiver uma chamada de método, ele executa o método por completo sem entrar nele.
+- **Step Into (`F7`):** "Entra" no método invocado na linha atual, permitindo acompanhar a execução interna daquele método linha por linha.
+- **Step Out (`Shift + F8`):** Conclui imediatamente o método atual e retorna o ponteiro de execução para a linha seguinte da chamada no método de origem.
+
+### Recursos avançados de depuração de métodos:
+- **Reset Frame (Drop Frame):** Permite "rebobinar" a execução de um método na pilha de chamadas (*Call Stack*). Ele descarta o frame atual e volta o ponteiro para o início da invocação do método sem precisar reiniciar a aplicação do zero.
+- **Force Return:** Permite forçar o encerramento imediato do método em execução antes que ele termine o fluxo natural, permitindo ignorar o restante do código ou simular um retorno antecipado.
+
+> 💡 **Dica Prática:** A combinação de `Step Into` para entrar em métodos de classes criadas e `Reset Frame` para retestar a lógica sem reiniciar a execução economiza muito tempo durante a depuração de regras de negócio complexas.
+
+
