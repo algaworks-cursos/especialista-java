@@ -23,6 +23,7 @@
 | 05.17 | Métodos com retorno |
 | 05.18 | Implementando métodos menores e evitando duplicação de código |
 | 05.19 | Saindo do método com a cláusula return |
+| 05.20 | Métodos que retornam objetos |
 
 *(Mais aulas serão adicionadas conforme o progresso do curso)*
 
@@ -47,7 +48,8 @@
 │   ├── 05-15-implementando-a-logica-do-metodo/
 │   ├── 05-17-metodos-com-retorno/
 │   ├── 05-18-implementando-metodos-menores-e-evitando-duplicacao-de-codigo/
-│   └── 05-19-saindo-do-metodo-com-a-clausula-return/
+│   ├── 05-19-saindo-do-metodo-com-a-clausula-return/
+│   └── 05-20-metodos-que-retornam-objetos/
 └── desafios/
     └── 05-07-instanciando-objetos/
 ```

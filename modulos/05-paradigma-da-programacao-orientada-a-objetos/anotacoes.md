@@ -424,6 +424,58 @@ public class Carro {
 }
 ```
 
+---
+
+## Aula 05.20 - Métodos que retornam objetos
+
+Em Java, um método pode retornar **apenas um único valor**. Quando precisamos devolver múltiplos dados relacionados (como resultado do cálculo, peso e altura usados), criamos uma classe para encapsular essas informações e retornamos uma **instância desse objeto**.
+
+### Principais conceitos:
+- **Tipo de retorno como classe:** No cabeçalho do método, em vez de tipos primitivos (`int`, `double`), declaramos o nome da classe do objeto que será retornado (ex: `IndiceMassaCorporal calcularIndiceMassaCorporal()`).
+- **Instanciação e retorno:** Dentro do método, instanciamos o objeto com `new`, preenchemos seus atributos e retornamos a referência para ele através do `return`.
+- **Agrupamento de múltiplos resultados:** Retornar um objeto permite devolver um conjunto coeso de informações de forma organizada, sem depender apenas de um único valor primitivo.
+- **Navegação pelo objeto retornado:** Quem invoca o método recebe a referência do objeto criado e pode acessar diretamente qualquer um dos seus atributos (ex: `imc.resultado`, `imc.peso`, `imc.altura`).
+
+```java
+public class IndiceMassaCorporal {
+    double resultado;
+    double peso;
+    double altura;
+}
+```
+
+```java
+public class Paciente {
+    double altura;
+    double peso;
+
+    IndiceMassaCorporal calcularIndiceMassaCorporal() {
+        IndiceMassaCorporal imc = new IndiceMassaCorporal();
+        imc.resultado = peso / (altura * altura);
+        imc.peso = peso;
+        imc.altura = altura;
+
+        return imc; // Retorna a referência do objeto preenchido
+    }
+}
+```
+
+```java
+// Invocando o método e utilizando o objeto retornado:
+Paciente paciente = new Paciente();
+paciente.altura = 1.82;
+paciente.peso = 175;
+
+IndiceMassaCorporal imc = paciente.calcularIndiceMassaCorporal();
+
+if (imc.resultado >= 30) {
+    System.out.printf("Paciente com altura %.2f e o peso de %.2f está com obesidade%n",
+            imc.altura, imc.peso);
+}
+System.out.printf("IMC: %.2f%n", imc.resultado);
+```
+
+
 
 
 
