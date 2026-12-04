@@ -24,6 +24,7 @@
 | 05.18 | Implementando métodos menores e evitando duplicação de código |
 | 05.19 | Saindo do método com a cláusula return |
 | 05.20 | Métodos que retornam objetos |
+| 05.21 | Refatorando para tornar uma classe mais rica |
 
 *(Mais aulas serão adicionadas conforme o progresso do curso)*
 
@@ -49,7 +50,8 @@
 │   ├── 05-17-metodos-com-retorno/
 │   ├── 05-18-implementando-metodos-menores-e-evitando-duplicacao-de-codigo/
 │   ├── 05-19-saindo-do-metodo-com-a-clausula-return/
-│   └── 05-20-metodos-que-retornam-objetos/
+│   ├── 05-20-metodos-que-retornam-objetos/
+│   └── 05-21-refatorando-para-tornar-uma-classe-mais-rica/
 └── desafios/
     └── 05-07-instanciando-objetos/
 ```

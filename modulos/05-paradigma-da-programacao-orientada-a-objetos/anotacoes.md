@@ -475,6 +475,46 @@ if (imc.resultado >= 30) {
 System.out.printf("IMC: %.2f%n", imc.resultado);
 ```
 
+---
+
+## Aula 05.21 - Refatorando para tornar uma classe mais rica
+
+Uma sacada muito boa dessa aula foi perceber a diferença entre uma classe que só guarda dados (tipo uma "sacola de atributos") e uma **classe mais rica**, que além de guardar os dados também sabe responder perguntas sobre eles.
+
+### Meus insights da aula:
+- **Trazer a regra de negócio para perto dos dados:** Na aula anterior, a classe `IndiceMassaCorporal` só tinha `resultado`, `peso` e `altura`. Quem precisava saber se o paciente estava com obesidade tinha que escrever `if (imc.resultado >= 30)` lá no `Principal`. Ou seja, a regra estava vazando para fora da classe que é dona daquela informação.
+- **Código muito mais legível:** Olhando `if (imc.estaComObesidade())`, dá para entender na hora o que o código quer verificar, sem precisar ficar decifrando o que significa aquele número mágico `>= 30` ou `< 18.5`.
+- **Manutenção centralizada:** Se essa verificação fosse usada em vários lugares do sistema e um dia o critério mudasse, eu teria que caçar todos os `>= 30` espalhados no projeto. Colocando a lógica em métodos dentro de `IndiceMassaCorporal`, mudo em um lugar só e todo o resto já fica atualizado.
+- **Nomes de métodos booleanos:** Usar nomes que parecem uma pergunta (como `estaComObesidade()` e `estaAbaixoDoPesoIdeal()`) deixa o `if` fluindo quase como uma frase normal.
+
+```java
+public class IndiceMassaCorporal {
+    double resultado;
+    double peso;
+    double altura;
+
+    boolean estaComObesidade() {
+        return resultado >= 30;
+    }
+
+    boolean estaAbaixoDoPesoIdeal() {
+        return resultado < 18.5;
+    }
+}
+```
+
+```java
+// Antes: if (imc.resultado >= 30) -> regra solta no Principal
+// Depois: muito mais expressivo e orientado a objetos
+if (imc.estaComObesidade()) {
+    System.out.printf("Paciente com altura %.2f e o peso de %.2f está com obesidade%n",
+            imc.altura, imc.peso);
+}
+```
+
+> 💡 **Resumo mental:** Sempre que eu me pegar fazendo `if` comparando atributos de um objeto fora da classe dele, vale parar e pensar: *"essa regra não deveria ser um método dentro da própria classe?"*.
+
+
 
 
 
