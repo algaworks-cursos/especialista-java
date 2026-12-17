@@ -514,6 +514,44 @@ if (imc.estaComObesidade()) {
 
 > 💡 **Resumo mental:** Sempre que eu me pegar fazendo `if` comparando atributos de um objeto fora da classe dele, vale parar e pensar: *"essa regra não deveria ser um método dentro da própria classe?"*.
 
+---
+
+## Aula 05.22 - Discutindo nome e responsabilidade da classe
+
+Essa aula me fez olhar para o código com uma visão mais crítica de modelagem: nem sempre o primeiro nome que a gente dá para uma classe é o que melhor representa o que ela realmente faz.
+
+### Meus insights da aula:
+- **Questionar a responsabilidade real da classe:** Antes a classe se chamava `Paciente`, mas na prática a única coisa que ela fazia era calcular o IMC. Pensando bem, faz muito mais sentido ter uma `CalculadoraImc` responsável por esse cálculo do que jogar toda lógica matemática em cima de um `Paciente` (que no futuro teria vários outros dados e responsabilidades diferentes).
+- **Classe bem nomeada simplifica os métodos:** Enquanto a classe era `Paciente`, o método precisava ser longo (`paciente.calcularIndiceMassaCorporal()`) para deixar claro o que estava calculando. Quando a classe passou a se chamar `CalculadoraImc`, o contexto já diz tudo — aí o método vira simplesmente `calcular()`, ficando `calculadoraImc.calcular()`, sem redundância!
+- **Nem toda classe precisa representar uma "pessoa" ou "coisa física":** Em orientação a objetos, podemos (e devemos) criar classes que representam **serviços ou ferramentas** do nosso domínio, como uma `CalculadoraImc`, para deixar cada classe focada em uma responsabilidade clara.
+
+```java
+public class CalculadoraImc {
+    double altura;
+    double peso;
+
+    IndiceMassaCorporal calcular() {
+        IndiceMassaCorporal imc = new IndiceMassaCorporal();
+        imc.resultado = peso / (altura * altura);
+        imc.peso = peso;
+        imc.altura = altura;
+
+        return imc;
+    }
+}
+```
+
+```java
+CalculadoraImc calculadoraImc = new CalculadoraImc();
+calculadoraImc.altura = 1.82;
+calculadoraImc.peso = 175;
+
+IndiceMassaCorporal imc = calculadoraImc.calcular();
+```
+
+> 💡 **Resumo mental:** Se o nome da classe não combina direito com o que ela realmente faz, vale repensar o nome e a responsabilidade dela. Um bom nome de classe deixa até o nome dos métodos mais limpo e natural de ler.
+
+
 
 
 
