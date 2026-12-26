@@ -26,6 +26,7 @@
 | 05.20 | Métodos que retornam objetos |
 | 05.21 | Refatorando para tornar uma classe mais rica |
 | 05.22 | Discutindo nome e responsabilidade da classe |
+| 05.23 | Métodos com argumentos |
 
 *(Mais aulas serão adicionadas conforme o progresso do curso)*
 
@@ -53,7 +54,8 @@
 │   ├── 05-19-saindo-do-metodo-com-a-clausula-return/
 │   ├── 05-20-metodos-que-retornam-objetos/
 │   ├── 05-21-refatorando-para-tornar-uma-classe-mais-rica/
-│   └── 05-22-discutindo-nome-e-responsabilidade-da-classe/
+│   ├── 05-22-discutindo-nome-e-responsabilidade-da-classe/
+│   └── 05-23-metodos-com-argumentos/
 └── desafios/
     └── 05-07-instanciando-objetos/
 ```

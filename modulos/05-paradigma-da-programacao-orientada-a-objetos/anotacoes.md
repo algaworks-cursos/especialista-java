@@ -551,6 +551,47 @@ IndiceMassaCorporal imc = calculadoraImc.calcular();
 
 > 💡 **Resumo mental:** Se o nome da classe não combina direito com o que ela realmente faz, vale repensar o nome e a responsabilidade dela. Um bom nome de classe deixa até o nome dos métodos mais limpo e natural de ler.
 
+---
+
+## Aula 05.23 - Métodos com argumentos
+
+Agora a peça da `CalculadoraImc` finalmente encaixou! Antes ela ainda guardava `peso` e `altura` como variáveis de instância, mas parando para pensar, uma calculadora não "tem" peso nem altura — ela só precisa receber esses dados na hora de fazer o cálculo.
+
+### Meus insights da aula:
+- **Menos estado desnecessário na classe:** Tirando `peso` e `altura` dos atributos de `CalculadoraImc` e recebendo-os direto no método `calcular(double peso, double altura)`, a calculadora fica muito mais limpa e fácil de reutilizar para vários cálculos diferentes sem risco de misturar dados antigos.
+- **Parâmetros x Argumentos:**
+  - **Parâmetros** são as variáveis declaradas na assinatura do método (`double peso, double altura`), definindo o que ele precisa receber para trabalhar.
+  - **Argumentos** são os valores reais que eu passo na hora de invocar o método — podendo ser literais (`calcular(175, 1.82)`) ou variáveis (`calcular(peso, altura)`).
+- **Cuidado com a ordem quando os tipos são iguais:** Como `peso` e `altura` são ambos `double`, se eu inverter a ordem na chamada (`calcular(altura, peso)`), o Java compila normalmente e calcula tudo errado! O compilador valida o tipo e a quantidade, mas quem garante a ordem certa sou eu.
+- **Independência dos nomes:** O nome da variável que eu passo na chamada não precisa ser igual ao nome do parâmetro dentro do método — o que conecta um ao outro é a posição na lista.
+
+```java
+public class CalculadoraImc {
+
+    // peso e altura agora são parâmetros do método, não atributos da classe
+    IndiceMassaCorporal calcular(double peso, double altura) {
+        IndiceMassaCorporal imc = new IndiceMassaCorporal();
+        imc.resultado = peso / (altura * altura);
+        imc.peso = peso;
+        imc.altura = altura;
+
+        return imc;
+    }
+}
+```
+
+```java
+CalculadoraImc calculadoraImc = new CalculadoraImc();
+double altura = 1.82;
+double peso = 175;
+
+// Passando os argumentos na ordem esperada (peso, altura)
+IndiceMassaCorporal imc = calculadoraImc.calcular(peso, altura);
+```
+
+> 💡 **Resumo mental:** Se um dado não faz parte da identidade/estado permanente do objeto e só serve para executar uma operação específica, ele provavelmente deveria ser passado como argumento do método, e não virar atributo da classe.
+
+
 
 
 
