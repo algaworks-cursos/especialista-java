@@ -676,10 +676,16 @@ Neste desafio a ideia é construir um sistema de folha de pagamentos de forma in
 
 Nesta aula voltamos ao **StarUML** para evoluir o que já sabíamos de diagrama de classes — agora representando **métodos** (com parâmetros e tipo de retorno) e **relações de dependência** entre classes, usando como exemplo o sistema de IMC (`CalculadoraImc`, `Paciente` e `IndiceMassaCorporal`).
 
-![Diagrama de classes UML — CalculadoraImc, Paciente e IndiceMassaCorporal](./exemplos/05-26-diagrama-de-classes-metodos-e-dependencias/diagrama-de-classes.jpg)
-
-*Figura: Diagrama de classes com métodos e relações de dependência (`+instancia` e `+usa`) modelado na aula 05.26.*  
-*Fonte: Elaborado pelo autor no StarUML durante a aula 05.26 do curso Especialista Java (AlgaWorks).*
+<br>
+<div align="center">
+  <em>Diagrama de classes: métodos e dependências</em><br>
+  <a href="./exemplos/05-26-diagrama-de-classes-metodos-e-dependencias/diagrama-de-classes.jpg">
+    <img src="./exemplos/05-26-diagrama-de-classes-metodos-e-dependencias/diagrama-de-classes.jpg" alt="Diagrama de classes: métodos e dependências" width="600">
+  </a>
+  <br>
+  <sup>Fonte: Autoral (2026)</sup>
+</div>
+<br>
 
 ### Meus insights da aula:
 - **Como ler um método na UML:** No terceiro bloco da classe, os métodos seguem o formato `nomeMetodo(parametro: Tipo): TipoRetorno`.
