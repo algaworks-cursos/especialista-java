@@ -591,6 +591,56 @@ IndiceMassaCorporal imc = calculadoraImc.calcular(peso, altura);
 
 > 💡 **Resumo mental:** Se um dado não faz parte da identidade/estado permanente do objeto e só serve para executar uma operação específica, ele provavelmente deveria ser passado como argumento do método, e não virar atributo da classe.
 
+---
+
+## Aula 05.24 - Passando objetos como argumentos de métodos
+
+Essa aula amarrou toda a evolução das aulas anteriores e deixou o design das classes muito mais redondo! Em vez de passar vários valores soltos (`double peso, double altura`), agora passamos um objeto `Paciente` inteiro como argumento para `calculadoraImc.calcular(joao)`.
+
+### Meus insights da aula:
+- **Acabou o perigo de inverter argumentos do mesmo tipo:** Antes, como `peso` e `altura` eram dois `double`, era super fácil trocar a ordem sem querer e o compilador nem reclamar. Passando um objeto `Paciente`, esse erro simplesmente deixa de existir!
+- **Cada classe finalmente no seu papel certo:**
+  - `Paciente`: guarda os dados que realmente pertencem ao paciente (`peso`, `altura`).
+  - `CalculadoraImc`: tem a responsabilidade do cálculo (`calcular(Paciente paciente)`).
+  - `IndiceMassaCorporal`: guarda o resultado e sabe interpretar se está com obesidade ou abaixo do peso ideal.
+- **Assinatura mais enxuta e fácil de evoluir:** Se amanhã o cálculo precisar de novos dados do paciente (como idade ou sexo), eu só adiciono os atributos na classe `Paciente` — não preciso sair alterando a assinatura do método `calcular` e quebrando todas as chamadas no projeto.
+- **Lembrando das referências (aula 05.13):** Quando passo `joao` como argumento, o parâmetro `paciente` dentro do método passa a apontar para o **mesmo objeto na memória**. Ou seja, não é criada uma cópia do objeto — ambos referenciam a mesma instância (o que é ótimo para performance, mas exige cuidado para não modificar o objeto sem querer dentro do método).
+
+```java
+public class Paciente {
+    double peso;
+    double altura;
+}
+```
+
+```java
+public class CalculadoraImc {
+
+    IndiceMassaCorporal calcular(Paciente paciente) {
+        IndiceMassaCorporal imc = new IndiceMassaCorporal();
+        imc.resultado = paciente.peso / (paciente.altura * paciente.altura);
+        imc.peso = paciente.peso;
+        imc.altura = paciente.altura;
+
+        return imc;
+    }
+}
+```
+
+```java
+CalculadoraImc calculadoraImc = new CalculadoraImc();
+
+Paciente joao = new Paciente();
+joao.peso = 175;
+joao.altura = 1.82;
+
+// Passando o objeto inteiro como argumento
+IndiceMassaCorporal imc = calculadoraImc.calcular(joao);
+```
+
+> 💡 **Resumo mental:** Quando um método começa a receber vários parâmetros soltos que naturalmente pertencem à mesma coisa (como peso e altura de um paciente), vale agrupar esses dados em um objeto e passar esse objeto como argumento. O código fica mais seguro, legível e fácil de manter.
+
+
 
 
 

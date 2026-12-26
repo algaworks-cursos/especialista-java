@@ -27,6 +27,7 @@
 | 05.21 | Refatorando para tornar uma classe mais rica |
 | 05.22 | Discutindo nome e responsabilidade da classe |
 | 05.23 | Métodos com argumentos |
+| 05.24 | Passando objetos como argumentos de métodos |
 
 *(Mais aulas serão adicionadas conforme o progresso do curso)*
 
@@ -55,7 +56,8 @@
 │   ├── 05-20-metodos-que-retornam-objetos/
 │   ├── 05-21-refatorando-para-tornar-uma-classe-mais-rica/
 │   ├── 05-22-discutindo-nome-e-responsabilidade-da-classe/
-│   └── 05-23-metodos-com-argumentos/
+│   ├── 05-23-metodos-com-argumentos/
+│   └── 05-24-passando-objetos-como-argumentos-de-metodos/
 └── desafios/
     └── 05-07-instanciando-objetos/
 ```
