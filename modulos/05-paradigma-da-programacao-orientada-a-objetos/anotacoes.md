@@ -640,6 +640,20 @@ IndiceMassaCorporal imc = calculadoraImc.calcular(joao);
 
 > 💡 **Resumo mental:** Quando um método começa a receber vários parâmetros soltos que naturalmente pertencem à mesma coisa (como peso e altura de um paciente), vale agrupar esses dados em um objeto e passar esse objeto como argumento. O código fica mais seguro, legível e fácil de manter.
 
+---
+
+## Aula 05.25 - 🎯 Desafio: composição de objetos e métodos
+
+Neste desafio a ideia é construir um sistema de folha de pagamentos de forma incremental (em 3 etapas), evoluindo o código com refatorações reais — exatamente como acontece no dia a dia de um projeto.
+
+### Etapa 1 — Implementação de método (cálculo básico de salário)
+- **Foco prático:** Criar o método `calcularSalario` na classe `FolhaPagamento` recebendo 4 parâmetros (`horasNormais`, `horasExtras`, `valorHoraNormal`, `valorHoraExtra`), somando horas normais e extras e retornando o total.
+- **Insights da etapa:**
+  - Separar os subcálculos em variáveis locais claras (`valorHorasNormais` e `valorHorasExtras`) deixa a lógica bem mais fácil de ler (e já prepara o terreno para futuras refatorações).
+  - Mesmo com tudo funcionando, dá para sentir na prática o desconforto de passar **4 números `double` seguidos** na chamada (`calcularSalario(10, 2.5, 5.50, 10.50)`): quem lê a chamada precisa conferir a assinatura para ter certeza de qual valor é qual — um ótimo gancho para refatorar usando objetos na etapa 2!
+  - Boas práticas aplicadas no `Principal`: evitar abreviações de variáveis (`folhaPagamento` em vez de `fp`), inicializar a variável já no retorno e usar `printf` para formatar valores monetários.
+
+
 
 
 

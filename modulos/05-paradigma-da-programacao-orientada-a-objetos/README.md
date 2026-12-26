@@ -28,6 +28,7 @@
 | 05.22 | Discutindo nome e responsabilidade da classe |
 | 05.23 | Métodos com argumentos |
 | 05.24 | Passando objetos como argumentos de métodos |
+| 05.25 | 🎯 Desafio: composição de objetos e métodos |
 
 *(Mais aulas serão adicionadas conforme o progresso do curso)*
 
@@ -59,5 +60,6 @@
 │   ├── 05-23-metodos-com-argumentos/
 │   └── 05-24-passando-objetos-como-argumentos-de-metodos/
 └── desafios/
-    └── 05-07-instanciando-objetos/
+    ├── 05-07-instanciando-objetos/
+    └── 05-25-composicao-de-objetos-e-metodos/
 ```
