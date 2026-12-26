@@ -653,6 +653,15 @@ Neste desafio a ideia é construir um sistema de folha de pagamentos de forma in
   - Mesmo com tudo funcionando, dá para sentir na prática o desconforto de passar **4 números `double` seguidos** na chamada (`calcularSalario(10, 2.5, 5.50, 10.50)`): quem lê a chamada precisa conferir a assinatura para ter certeza de qual valor é qual — um ótimo gancho para refatorar usando objetos na etapa 2!
   - Boas práticas aplicadas no `Principal`: evitar abreviações de variáveis (`folhaPagamento` em vez de `fp`), inicializar a variável já no retorno e usar `printf` para formatar valores monetários.
 
+### Etapa 2 — Passando objeto como argumento e enriquecendo classes
+- **Foco prático:** Criar `Funcionario` e `ContratoTrabalho` (composição), refatorar `FolhaPagamento.calcularSalario` para receber `ContratoTrabalho` no lugar dos valores de hora e aplicar o adicional de 10% para quem tem filhos.
+- **Insights da etapa:**
+  - **O que vai no contrato x o que vai como parâmetro:** O valor da hora normal e da hora extra são fixos do acordo, então ficam em `ContratoTrabalho`. Já a quantidade de horas trabalhadas muda todo mês, por isso continua sendo passada como argumento para `calcularSalario(ContratoTrabalho contrato, double horasNormais, double horasExtras)`.
+  - **Classes ricas na prática (delegação de pergunta):** Em vez de a `FolhaPagamento` ficar cavando `contrato.funcionario.quantidadeFilhos >= 1`, cada classe responde pela sua parte: `Funcionario.possuiFilhos()` retorna `quantidadeFilhos > 0`, `ContratoTrabalho.possuiAdicionalParaFilhos()` delega para `funcionario.possuiFilhos()`, e na folha fica só `if (contrato.possuiAdicionalParaFilhos())`.
+  - **Retorno booleano direto:** Quando a expressão já gera `true`/`false` (como `quantidadeFilhos > 0`), não precisa de `if (...) return true; return false;` — dá para retornar a expressão direto.
+  - **Atenção ao `+=` no acréscimo percentual e à composição:** Para adicionar 10% é `salarioCalculado += salarioCalculado * 0.10` (e não só `* 0.10`, senão substitui o salário!), além de sempre lembrar de ligar `contrato.funcionario = funcionario` para evitar `NullPointerException`.
+
+
 
 
 

@@ -1,11 +1,16 @@
 public class FolhaPagamento {
 
-    double calcularSalario(double horasNormais, double horasExtras,
-                           double valorHoraNormal, double valorHoraExtra) {
-        double valorHorasNormais = horasNormais * valorHoraNormal;
-        double valorHorasExtras = horasExtras * valorHoraExtra;
+    double calcularSalario(ContratoTrabalho contrato, double horasNormais, double horasExtras) {
 
-        return valorHorasNormais + valorHorasExtras;
+        double valorHorasNormais =  horasNormais * contrato.valorHoraNormal;
+        double valorHorasExtras = horasExtras * contrato.valorHoraExtra;
+
+        double salarioCalculado = valorHorasNormais + valorHorasExtras;
+
+        if (contrato.possuiAdicionalParaFilhos()) {
+            salarioCalculado += salarioCalculado * 0.10;
+        }
+        return salarioCalculado;
     }
 
 }
