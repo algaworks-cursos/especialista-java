@@ -29,6 +29,7 @@
 | 05.23 | Métodos com argumentos |
 | 05.24 | Passando objetos como argumentos de métodos |
 | 05.25 | 🎯 Desafio: composição de objetos e métodos |
+| 05.26 | Diagrama de classes: métodos e dependências |
 
 *(Mais aulas serão adicionadas conforme o progresso do curso)*
 
@@ -58,7 +59,8 @@
 │   ├── 05-21-refatorando-para-tornar-uma-classe-mais-rica/
 │   ├── 05-22-discutindo-nome-e-responsabilidade-da-classe/
 │   ├── 05-23-metodos-com-argumentos/
-│   └── 05-24-passando-objetos-como-argumentos-de-metodos/
+│   ├── 05-24-passando-objetos-como-argumentos-de-metodos/
+│   └── 05-26-diagrama-de-classes-metodos-e-dependencias/
 └── desafios/
     ├── 05-07-instanciando-objetos/
     └── 05-25-composicao-de-objetos-e-metodos/

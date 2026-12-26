@@ -670,6 +670,31 @@ Neste desafio a ideia é construir um sistema de folha de pagamentos de forma in
 
 > 💡 **Resumo mental do desafio 05.25:** Olhando a evolução das 3 etapas no histórico do Git dá para ver na prática o poder da orientação a objetos: saímos de um método que recebia 4 `double`s soltos e devolvia 1 `double`, para um conjunto de classes pequenas e coesas (`Funcionario`, `ContratoTrabalho`, `FolhaPagamento` e `Holerite`), cada uma cuidando da sua própria responsabilidade!
 
+---
+
+## Aula 05.26 - Diagrama de classes: métodos e dependências
+
+Nesta aula voltamos ao **StarUML** para evoluir o que já sabíamos de diagrama de classes — agora representando **métodos** (com parâmetros e tipo de retorno) e **relações de dependência** entre classes, usando como exemplo o sistema de IMC (`CalculadoraImc`, `Paciente` e `IndiceMassaCorporal`).
+
+![Diagrama de classes UML — CalculadoraImc, Paciente e IndiceMassaCorporal](./exemplos/05-26-diagrama-de-classes-metodos-e-dependencias/diagrama-de-classes.jpg)
+
+*Figura: Diagrama de classes com métodos e relações de dependência (`+instancia` e `+usa`) modelado na aula 05.26.*  
+*Fonte: Elaborado pelo autor no StarUML durante a aula 05.26 do curso Especialista Java (AlgaWorks).*
+
+### Meus insights da aula:
+- **Como ler um método na UML:** No terceiro bloco da classe, os métodos seguem o formato `nomeMetodo(parametro: Tipo): TipoRetorno`.
+  - Em `CalculadoraImc`: `+calcular(paciente: Paciente): IndiceMassaCorporal` (não tem atributos, então o segundo bloco fica vazio!).
+  - Em `IndiceMassaCorporal`: `+estaComObesidade(): boolean` e `+estaAbaixoDoPesoIdeal(): boolean` (parênteses vazios porque não recebem parâmetros, retornando `boolean`).
+- **Dependência (seta tracejada) vs Associação/Composição (linha contínua):**
+  - Esse foi o ponto mais legal da aula! Em `CalculadoraImc`, não existe nenhum atributo do tipo `Paciente` nem do tipo `IndiceMassaCorporal` — ela só precisa deles **durante a execução do método `calcular`**.
+  - Por isso, na UML não usamos linha contínua (associação), e sim uma **seta tracejada** (dependência), que indica um vínculo mais fraco e pontual:
+    - `CalculadoraImc` `- - - ->` `Paciente` (**`+usa`**): recebe um `Paciente` como parâmetro do método.
+    - `CalculadoraImc` `- - - ->` `IndiceMassaCorporal` (**`+instancia`**): cria (`new`) e retorna uma instância de `IndiceMassaCorporal`.
+- **O que a direção da seta significa:** A seta sai de quem **depende** e aponta para quem é **usado/instanciado**. Se amanhã `Paciente` ou `IndiceMassaCorporal` mudarem, `CalculadoraImc` pode ser afetada — mas o contrário não acontece (`Paciente` nem sabe que `CalculadoraImc` existe!).
+
+> 💡 **Resumo mental:** Se uma classe guarda a outra como **atributo**, é associação (linha contínua). Se ela só **usa como parâmetro, variável local ou retorno** dentro de um método, é **dependência** (seta tracejada)!
+
+
 
 
 
