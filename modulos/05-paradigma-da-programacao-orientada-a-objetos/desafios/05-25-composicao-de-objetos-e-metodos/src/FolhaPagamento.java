@@ -1,16 +1,18 @@
 public class FolhaPagamento {
 
-    double calcularSalario(ContratoTrabalho contrato, double horasNormais, double horasExtras) {
+    Holerite calcularSalario(ContratoTrabalho contrato, double horasNormais, double horasExtras) {
+        Holerite holerite = new Holerite();
 
-        double valorHorasNormais =  horasNormais * contrato.valorHoraNormal;
-        double valorHorasExtras = horasExtras * contrato.valorHoraExtra;
+        holerite.totalHorasNormais =  horasNormais * contrato.valorHoraNormal;
+        holerite.totalHorasExtras = horasExtras * contrato.valorHoraExtra;
+        holerite.funcionario = contrato.funcionario;
 
-        double salarioCalculado = valorHorasNormais + valorHorasExtras;
+        double subtotal = holerite.totalHorasNormais + holerite.totalHorasExtras;
 
         if (contrato.possuiAdicionalParaFilhos()) {
-            salarioCalculado += salarioCalculado * 0.10;
+            holerite.valorAdicionalParaFilhos = subtotal * 0.10;
         }
-        return salarioCalculado;
+        return holerite;
     }
 
 }

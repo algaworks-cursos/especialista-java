@@ -661,6 +661,16 @@ Neste desafio a ideia é construir um sistema de folha de pagamentos de forma in
   - **Retorno booleano direto:** Quando a expressão já gera `true`/`false` (como `quantidadeFilhos > 0`), não precisa de `if (...) return true; return false;` — dá para retornar a expressão direto.
   - **Atenção ao `+=` no acréscimo percentual e à composição:** Para adicionar 10% é `salarioCalculado += salarioCalculado * 0.10` (e não só `* 0.10`, senão substitui o salário!), além de sempre lembrar de ligar `contrato.funcionario = funcionario` para evitar `NullPointerException`.
 
+### Etapa 3 — Composição e retorno de objeto (`Holerite`)
+- **Foco prático:** Criar a classe `Holerite` (com `funcionario`, `totalHorasNormais`, `totalHorasExtras`, `valorAdicionalParaFilhos` e os métodos `calcularValorTotal()` e `imprimirDetalhes()`), refatorar `FolhaPagamento.calcularSalario` para retornar um `Holerite` preenchido e chamar `holerite.imprimirDetalhes()` no `Principal`.
+- **Insights da etapa:**
+  - **Retornar um objeto completo em vez de só um número:** Antes `calcularSalario` devolvia apenas um `double` solto (`1122.00`) e a gente perdia o detalhamento de quanto veio de horas normais, horas extras e adicional para filhos. Retornando um `Holerite`, o resultado já chega rico, estruturado e detalhado.
+  - **Cálculo sob demanda sem atributo redundante:** Em vez de guardar um atributo `valorTotal` no `Holerite` (que poderia ficar desatualizado), `calcularValorTotal()` soma na hora os 3 valores internos (`totalHorasNormais + totalHorasExtras + valorAdicionalParaFilhos`), e o próprio método `imprimirDetalhes()` reutiliza esse cálculo.
+  - **Propagar a composição corretamente:** Ao montar o `Holerite` na `FolhaPagamento`, é essencial passar `holerite.funcionario = contrato.funcionario` para que o holerite também tenha referência ao `Funcionario` na hora de imprimir o nome.
+
+> 💡 **Resumo mental do desafio 05.25:** Olhando a evolução das 3 etapas no histórico do Git dá para ver na prática o poder da orientação a objetos: saímos de um método que recebia 4 `double`s soltos e devolvia 1 `double`, para um conjunto de classes pequenas e coesas (`Funcionario`, `ContratoTrabalho`, `FolhaPagamento` e `Holerite`), cada uma cuidando da sua própria responsabilidade!
+
+
 
 
 

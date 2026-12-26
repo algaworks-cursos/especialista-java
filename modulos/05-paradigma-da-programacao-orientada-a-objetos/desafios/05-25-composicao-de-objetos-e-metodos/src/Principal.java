@@ -12,9 +12,9 @@ public class Principal {
         contrato.valorHoraExtra = 10;
         contrato.valorHoraNormal = 100;
 
-        double salarioDevido = folhaPagamento.calcularSalario(contrato,10, 2);
+        Holerite holerite = folhaPagamento.calcularSalario(contrato, 10, 2);
 
-        System.out.printf("Salário devido: R$ %.2f%n", salarioDevido);
+        holerite.imprimirDetalhes();
     }
 
 }
